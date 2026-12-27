@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\vspace{0.35em}\noindent\textbf{Tabla \thetablacnt:} #1\par\vspace{0.6em}%
+}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{lema}{Lema}
+\newtheorem{observacion}{Observación}
+
+\title{\textbf{Exclusión Incondicional de Proyecciones Gaussianas No Unitarias de Exponente Primo Impar en el Sector Compuesto de $N_3$}\\[0.4em]
+\large Teorema \#1603 del Índice Maestro de MILO (\texttt{exclusion\_desde\_proyeccion})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{26 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco de la investigación sobre el cuadrado mágico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales y primitividad), se demuestra y certifica formalmente en Lean 4.36.0 + Mathlib el Teorema \#1603 del Índice Maestro de MILO (\path{MILO.SectorCompuesto8174.exclusion_desde_proyeccion}). El resultado elimina incondicionalmente toda proyección gaussiana no unitaria de exponente primo impar $t = 2j + 1 \ge 3$ sobre una base $P_0 \ge 73$, sujeta a $A^2 + n^2 = P_0^t$ ($n < A$), $A \le q^e = |u| \cdot J$ ($|u|^2 \le 2 P_0$, $q \mid u$, $q \nmid v$) y $\operatorname{Re}((u+iv)^t) = u(bJ)$. La demostración combina una expansión exacta de segundo orden en $\mathbb{Z}[i]$, un teorema de rigidez del cociente módulo $q^2$ que controla incluso el caso ramificado $q = t$ forzando $J \in \{1, t\}$, y una contradicción exponencial afilada $4 t^2 P_0 < P_0^t$. Se incluyen cinco motores estructurales verificados en Lean 4.36.0 y SymPy 1.14.0 que prueban la optimalidad del umbral $P_0 \ge 7$, la conservación exacta de norma, la dicotomía reforzada en el régimen no ramificado $q \neq t$, el puente aritmético con primos $p \equiv 1 \pmod{24}$ y testigos constructivos de necesidad de hipótesis.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados, enteros gaussianos, sector $N_3$, proyección no unitaria, exponente primo impar, congruencia de segundo orden, verificación formal, Lean 4.
+
+\section{Introducción y alcance del resultado}
+
+El problema clásico del cuadrado mágico $3\times 3$ de cuadrados perfectos pide determinar si existen nueve enteros estrictamente positivos y distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$ tales que los cuadrados $+z_k^2 > 0$, dispuestos en una matriz $3\times 3$ primitiva ($\gcd(z_1,\dots,z_9)=1$), tengan las ocho sumas mágicas (tres filas, tres columnas y dos diagonales) iguales a $3E$, donde $E = z_5^2$ es el término central. A diferencia de relajaciones con signo o con ceros, aquí las nueve entradas son estrictamente positivas.
+
+La literatura moderna ha estudiado esta cuestión mediante teoría de números algebraica, curvas elípticas y superficies K3, destacando los trabajos de Bremner \cite{bremner1999}, Cain \cite{cain2023}, Rome--Yamagishi \cite{romeyamagishi2023} y Auel--Singer \cite{auelsinger2024}. En el sistema de investigación MILO, los centros $E$ se estratifican según el número $\omega(E)$ de factores primos distintos $p \equiv 1 \pmod{4}$ que dividen a $E$. Los sectores $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) han sido cerrados formalmente en MILO, mientras que el sector $N_3$ ($\omega(E)=3$) se descompone en ramas aritméticas según la estructura del segundo eje en el anillo de enteros gaussianos $\mathbb{Z}[i]$.
+
+Dentro de la Sección 8.174 de $N_3$ (\path{FORMAL_N3/ParidadSegundoEjeCompuesto_8_174.lean}), el estudio de rigidez del soporte y las proyecciones sobre el segundo eje compuesto conduce a una ecuación diofántica en $\mathbb{Z}[i]$ donde la parte real de una potencia impar $(u+iv)^{2j+1}$ debe absorber un cociente entero $J$ que divide a una potencia prima $q^e$. El Teorema \#1603 establece que tal configuración es imposible para todo exponente primo impar $t = 2j + 1 \ge 3$ tan pronto como la base satisface $P_0 \ge 73$.
+
+\begin{teorema}[Teorema \#1603 de MILO]\label{teo:1603}
+(\path{exclusion_desde_proyeccion}). Sean $q, e, j, P_0, A, n, J \in \mathbb{N}$ y $u, v, b \in \mathbb{Z}$. Supóngase que:
+\begin{enumerate}
+  \item $q$ y $t := 2j + 1$ son números primos, con $t \ge 3$ y $P_0 \ge 73$;
+  \item $n < A$ y $A^2 + n^2 = P_0^{2j+1}$;
+  \item $A \le q^e = |u| \cdot J$, con $u \neq 0$ y $|u|^2 \le 2 P_0$;
+  \item $q \mid u$, $q \nmid v$ y $\operatorname{Re}((u + iv)^{2j+1}) = u \cdot (b J)$.
+\end{enumerate}
+Entonces se produce una contradicción (\texttt{False}); no existe ninguna tupla entera que satisfaga simultáneamente las condiciones (1)--(4).
+\end{teorema}
+
+Junto con el enunciado principal, el paquete verificado en Lean 4.36.0 incorpora cinco motores estructurales (Proposiciones~\ref{prop:norma}--\ref{prop:testigos}) y un teorema maestro (\path{teorema_1603_maestro}) que muestran que la barrera exponencial vale en realidad desde $P_0 \ge 7$, que la norma se conserva exactamente para todo $j \in \mathbb{N}$, que el caso no ramificado $q \neq t$ colapsa a $J = 1$, que todo primo $p \equiv 1 \pmod{24}$ satisface $p^b \ge 73$, y que las hipótesis $t \ge 3$, $P_0 \ge 7$ y la rama $J = t$ cuando $q = t$ son aritméticamente necesarias.
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.} El Teorema \#1603 cierra incondicionalmente toda proyección gaussiana no unitaria de exponente primo impar $t = 2j + 1 \ge 3$ sobre bases $P_0 \ge 73$ en el sector compuesto de la Sección 8.174 de $N_3$, incluyendo explícitamente el caso crítico ramificado $q = t$. Este resultado \emph{no} constituye por sí solo el cierre global del sector $N_3$ ni la resolución general del problema $9/9$ para centros con $\omega(E) \ge 4$: permanecen fuera de su alcance directo el régimen de exponente $t = 1$ (donde la desigualdad exponencial se invierte) y las demás ramas estructurales de $N_3$, que se abordan mediante teoremas independientes del Índice Maestro de MILO.
+
+\section{Reducción gaussiana y expansión de segundo orden}
+
+Para trabajar de manera completamente constructiva en aritmética entera exacta sin recurrir a números complejos en punto flotante, se define recursivamente el par de partes real e imaginaria de $(x + iy)^{2j+1}$ mediante la función \path{impar x y j}:
+\begin{align*}
+\mathrm{impar}(x, y, 0) &:= (x, y), \\
+\mathrm{impar}(x, y, j+1) &:= \bigl(w_1(x^2 - y^2) - w_2(2xy),\; w_1(2xy) + w_2(x^2 - y^2)\bigr),
+\end{align*}
+donde $(w_1, w_2) = \mathrm{impar}(x, y, j)$. Puesto que $(x+iy)^2 = (x^2 - y^2) + i(2xy)$, esta recurrencia corresponde exactamente a multiplicar $(x+iy)^{2j+1}$ por $(x+iy)^2$ en cada paso inductivo.
+
+\begin{lema}[Expansión de segundo orden, \path{expansion_impar}]\label{lem:exp}
+Para cualesquiera $x, y \in \mathbb{Z}$ y todo $j \in \mathbb{N}$, existen enteros $r, s \in \mathbb{Z}$ tales que
+\begin{align*}
+\mathrm{impar}(x, y, j)_1 &= x \cdot \bigl((2j + 1)(-y^2)^j + x^2 r\bigr), \\
+\mathrm{impar}(x, y, j)_2 &= y(-y^2)^j + x^2 s.
+\end{align*}
+\end{lema}
+
+\noindent\textbf{Idea de la prueba.} Para $j = 0$, basta tomar $r = s = 0$. En el paso inductivo $j \mapsto j+1$, escribiendo $b_j = (-y^2)^j$ y $c_j = (2j+1)b_j$, la identidad polinomial exacta en $\mathbb{Z}[x, y, r, s]$ entrega los cofactores explícitos
+\begin{align*}
+r_{j+1} &= c_j + r(x^2 - y^2) - 2ys, \\
+s_{j+1} &= 2y(c_j + x^2 r) + y b_j + s(x^2 - y^2),
+\end{align*}
+cuya verificación es una identidad pura de anillo conmutativo. El punto decisivo del Lema~\ref{lem:exp} es que el residuo tras extraer el factor $x$ no solo es congruente a $(2j+1)(-y^2)^j$ módulo $x$, sino módulo $x^2$. Cuando $q \mid u$, ello eleva automáticamente el control de divisibilidad de módulo $q$ a módulo $q^2$, lo cual es indispensable para gobernar el caso ramificado $q = t$.
+
+\begin{proposicion}[Conservación de norma y formas cerradas]\label{prop:norma}
+(\path{norma_y_expansion_impar_1603}). Para cualesquiera $u, v \in \mathbb{Z}$ y todo $j \in \mathbb{N}$, se cumple la identidad exacta de norma
+\[
+\mathrm{impar}(u, v, j)_1^2 + \mathrm{impar}(u, v, j)_2^2 = (u^2 + v^2)^{2j+1}.
+\]
+En particular, para $j = 0, 1, 2$ ($t = 1, 3, 5$) se obtienen las formas cerradas:
+\begin{align*}
+\mathrm{impar}(u, v, 0)_1 &= u, \\
+\mathrm{impar}(u, v, 1)_1 &= u(u^2 - 3v^2), \\
+\mathrm{impar}(u, v, 2)_1 &= u(u^4 - 10 u^2 v^2 + 5 v^4).
+\end{align*}
+\end{proposicion}
+
+La conservación de norma se prueba por inducción sobre $j$ usando la identidad de Brahmagupta--Fibonacci $(w_1(x^2-y^2)-w_2(2xy))^2 + (w_1(2xy)+w_2(x^2-y^2))^2 = (w_1^2+w_2^2)(x^2+y^2)^2$.
+
+\section{Rigidez del cociente módulo $q^2$ y exclusión exponencial}
+
+Bajo las hipótesis del Teorema~\ref{teo:1603}, se tiene $\mathrm{impar}(u, v, j)_1 = u(bJ)$ con $u \neq 0$. Comparando con el Lema~\ref{lem:exp} y cancelando $u$ en el dominio íntegro $\mathbb{Z}$, resulta
+\[
+bJ - t(-v^2)^j = u^2 r, \qquad t = 2j + 1.
+\]
+Como $q \mid u$, se sigue $q^2 \mid u^2$, y por tanto la congruencia fundamental de segundo orden:
+\[
+q^2 \mid bJ - t(-v^2)^j.
+\]
+Además, al ser $q$ primo y $q \nmid v$, se deduce $q \nmid (-v^2)^j$.
+
+\begin{lema}[Dicotomía del cociente, \path{cociente_proyeccion}]\label{lem:cociente}
+Sean $q, t$ primos, $J, e \in \mathbb{N}$ y $w, b \in \mathbb{Z}$. Si $J \mid q^e$, $q \nmid w$ y $q^2 \mid bJ - tw$, entonces $J = 1$ o $J = t$.
+\end{lema}
+
+\noindent\textbf{Demostración.} Como $q$ es primo y $J \mid q^e$, existe $k \in \mathbb{N}$ tal que $J = q^k$. Si $k = 0$, entonces $J = 1$. Si $k \ge 1$, entonces $q \mid bJ$ y $q \mid bJ - tw$, luego $q \mid tw$. Como $q$ es primo y $q \nmid w$, necesariamente $q \mid t$; al ser $t$ primo, esto obliga a $q = t$. Si además fuera $k \ge 2$, entonces $q^2 \mid b q^k$ y $q^2 \mid b q^k - qw$, de donde $q^2 \mid qw$ y, cancelando $q \neq 0$, resultaría $q \mid w$, contradicción. Por consiguiente $k = 1$ y $J = q = t$. $\square$
+
+\begin{proposicion}[Simetría de signos y refinamiento no ramificado]\label{prop:sim}
+(\path{simetria_signos_y_dicotomia_J_1603}). Para cualesquiera $u, v \in \mathbb{Z}$ y $j \in \mathbb{N}$:
+\begin{align*}
+\mathrm{impar}(-u, v, j) &= \bigl(-\mathrm{impar}(u, v, j)_1,\; \mathrm{impar}(u, v, j)_2\bigr), \\
+\mathrm{impar}(u, -v, j) &= \bigl(\mathrm{impar}(u, v, j)_1,\; -\mathrm{impar}(u, v, j)_2\bigr).
+\end{align*}
+Además, bajo las hipótesis del Lema~\ref{lem:cociente}, si $q \neq t$ entonces necesariamente $J = 1$.
+\end{proposicion}
+
+Tanto en el caso no ramificado ($J = 1$) como en el ramificado ($J = t$), queda establecida la cota uniforme $J \le t$. Esto permite encadenar la desigualdad de tamaño del Teorema~\ref{teo:1603}:
+\[
+P_0^t = A^2 + n^2 < 2A^2 \le 2 q^{2e} = 2 |u|^2 J^2 \le 2(2 P_0) t^2 = 4 t^2 P_0.
+\]
+El cierre definitivo del Teorema~\ref{teo:1603} proviene de la siguiente desigualdad exponencial estricta.
+
+\begin{proposicion}[Umbral exponencial óptimo]\label{prop:exp}
+(\path{desigualdad_exponencial_universal_1603}). Para todos $P_0, t \in \mathbb{N}$ con $P_0 \ge 7$ y $t \ge 3$ se verifica $4 t^2 P_0 < P_0^t$. Este umbral en $P_0$ es óptimo: para $P_0 = 5$ y $t = 3$ la desigualdad se invierte ($4 \cdot 3^2 \cdot 5 = 180 > 125 = 5^3$), mientras que en $P_0 = 7, t = 3$ ya vale ($252 < 343$) y en el régimen de \#1603 ($P_0 = 73, t = 3$) el margen es $2\,628 < 389\,017$.
+\end{proposicion}
+
+\section{Puente aritmético con $N_3$, necesidad de hipótesis y testigos}
+
+En el contexto de la Sección 8.174 de $N_3$, la cota $P_0 \ge 73$ no es un corte arbitrario sino consecuencia directa de la congruencia módulo $24$ impuesta por las cajas del segundo eje compuesto (Teorema \#1602, \path{umbral_cajas}).
+
+\begin{proposicion}[Puente aritmético módulo 24]\label{prop:puente}
+(\path{puente_umbral_cajas_73_1603}). Todo número primo $p$ con $p \equiv 1 \pmod{24}$ satisface $p \ge 73$. En consecuencia, para todo exponente $b \ge 1$ se cumple $p^b \ge 73$ y $p^2 \ge 5\,329$.
+\end{proposicion}
+
+En efecto, los únicos enteros positivos menores que $73$ congruentes a $1 \pmod{24}$ son $1$, $25 = 5^2$ y $49 = 7^2$, ninguno de los cuales es primo; el primero es $p = 73$.
+
+\begin{proposicion}[Necesidad constructiva de hipótesis]\label{prop:testigos}
+(\path{necesidad_hipotesis_y_testigos_1603}). Las hipótesis estructurales del Teorema~\ref{teo:1603} son necesarias:
+\begin{enumerate}
+  \item \emph{Frontera $t = 1$ ($j = 0$):} la desigualdad $4 t^2 P_0 < P_0^t$ falla para todo $P_0 > 0$, y existen primos explícitos en la frontera unitaria, como $42\,961 = 169^2 + (289 - 169)^2 < 169 \cdot 289$.
+  \item \emph{Umbral inferior $P_0 < 7$:} en $P_0 = 5, t = 3$ se tiene $4 \cdot 3^2 \cdot 5 = 180 > 125 = 5^3$.
+  \item \emph{Existencia efectiva de la rama ramificada $J = t$:} la tupla $(q, t, J, e, w, b) = (3, 3, 3, 1, 1, 1)$ satisface todas las hipótesis del Lema~\ref{lem:cociente} ($3$ primo, $3 \mid 3^1$, $3 \nmid 1$, $3^2 \mid 1\cdot 3 - 3\cdot 1 = 0$) con $J = 3 = t \neq 1$.
+\end{enumerate}
+\end{proposicion}
+
+La Tabla~1 resume los valores numéricos exactos de la barrera exponencial y de los testigos aritméticos verificados de forma independiente en SymPy 1.14.0 y Lean 4.36.0.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|p{4.8cm}|}
+\hline
+\textbf{Régimen / Testigo} & $P_0$ & $t$ & $4 t^2 P_0$ & $P_0^t$ & \textbf{Comportamiento aritmético} \\
+\hline
+Inversión ($P_0 < 7$) & $5$ & $3$ & $180$ & $125$ & $180 > 125$: falla cota exponencial \\
+Umbral óptimo & $7$ & $3$ & $252$ & $343$ & $252 < 343$: mínimo $P_0$ válido \\
+Umbral $p \equiv 1 \pmod{24}$ & $73$ & $3$ & $2\,628$ & $389\,017$ & Margen $386\,389$ en \#1603 \\
+Exponente $t = 5$ & $73$ & $5$ & $7\,300$ & $2\,073\,071\,593$ & Dominancia exponencial estricta \\
+Frontera $t = 1$ & $42\,961$ & $1$ & $171\,844$ & $42\,961$ & $169^2 + 120^2 = 42\,961$ primo \\
+\hline
+\end{tabular}
+\tablacaption{Valores exactos de la barrera exponencial $4 t^2 P_0$ frente a $P_0^t$ y testigos de frontera verificados en SymPy 1.14.0 y Lean 4.36.0.}
+\end{center}
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+La formalización completa se estructura en dos módulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) bajo Lean 4.36.0 + Mathlib: el extracto puro \path{Teorema1603ExclusionDesdeProyeccion.lean} (que reproduce fielmente la arquitectura de la Sección 8.174) y el objetivo verificado \path{Teorema1603ExclusionDesdeProyeccionVerificado.lean} (que certifica los cinco motores estructurales y el Teorema Maestro).
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|p{4.9cm}|p{5.5cm}|p{4.2cm}|}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido matemático} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\path{exclusion_desde_proyeccion} & Teorema \#1603: exclusión de proyecciones no unitarias ($t \ge 3$ primo, $P_0 \ge 73$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{desigualdad_exponencial_universal_1603} & Motor 1: $4 t^2 P_0 < P_0^t$ para todo $P_0 \ge 7, t \ge 3$ y umbral óptimo en $P_0=5$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{norma_y_expansion_impar_1603} & Motor 2: norma exacta de \path{impar} para todo $j$ y formas cerradas $j=0,1,2$ & \texttt{propext}, \texttt{Quot.sound} \\
+\path{simetria_signos_y_dicotomia_J_1603} & Motor 3: simetrías de signo y refinamiento $q \neq t \Rightarrow J = 1$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{puente_umbral_cajas_73_1603} & Motor 4: $p$ primo, $p \equiv 1 \pmod{24} \Rightarrow p^b \ge 73$ y $p^2 \ge 5\,329$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_1603} & Motor 5: testigos de $t=1$ ($42\,961$), $P_0=5$ y caso ramificado $q=t=J=3$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{teorema_1603_maestro} & Síntesis unificada del Teorema \#1603 y sus motores estructurales & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean 4.36.0 + Mathlib y auditoría de axiomas del paquete del Teorema \#1603.}
+\end{center}
+
+La compilación de ambos archivos concluye con \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, ausencia total de \path{native_decide} y dependencia exclusiva sobre los axiomas estándar de Lean 4. En paralelo, el guion independiente \path{verificar_teorema_1603_sympy.py} en SymPy 1.14.0 confirma en aritmética exacta todas las identidades simbólicas, expansiones polinomiales, cotas y testigos con resultado \texttt{ALL\_OK}.
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999}
+A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+
+\bibitem{cain2023}
+J.~Cain, \emph{The Magic Square of Squares Problem}, manuscrito y compendio de resultados recientes sobre cuadrados mágicos $3\times 3$ de cuadrados, 2023.
+
+\bibitem{romeyamagishi2023}
+N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares}, preimpresión arXiv, 2023.
+
+\bibitem{auelsinger2024}
+A.~Auel y A.~Singer, \emph{Geometry of magic squares of squares}, estudios sobre superficies K3 y curvas elípticas asociadas, 2024.
+
+\bibitem{milo8174}
+G.~A.~Rojas Avilés (MILO), \emph{ParidadSegundoEjeCompuesto\_8\_174.lean} (Sección 8.174, líneas 219--241) y hallazgo \emph{2026-12-11\_8\_174\_rigidez\_soporte\_y\_proyecciones.md}, repositorio interno \path{FORMAL_N3}, 2026.
+
+\bibitem{democompleta1603}
+G.~A.~Rojas Avilés (MILO), \emph{Demostración Completa del Teorema \#1603 de MILO}, documento adjunto en este paquete (\path{Demostracion_Completa_Teorema_1603.pdf}), 2026.
+\end{thebibliography}
+
+\end{document}

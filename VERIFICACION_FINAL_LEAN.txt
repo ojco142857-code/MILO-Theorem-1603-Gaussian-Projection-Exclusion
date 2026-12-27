@@ -1,0 +1,60 @@
+================================================================================
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #1603 DE MILO
+================================================================================
+
+Teorema:        #1603 del Indice Maestro de MILO
+Identificador:  MILO.SectorCompuesto8174.exclusion_desde_proyeccion
+Fuente interna: FORMAL_N3/ParidadSegundoEjeCompuesto_8_174.lean (Sec. 8.174, L219-L241)
+Autor:          Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local:    2026-12-26 21:33:16 (Honda, Tolima, Colombia)
+Toolchain:      leanprover/lean4:v4.36.0
+Modo:           Compilacion en serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0)
+
+--------------------------------------------------------------------------------
+1. RESULTADO DE COMPILACION EN SERIE
+--------------------------------------------------------------------------------
+- Teorema1603ExclusionDesdeProyeccion.lean:           EXIT_CODE_1 = 0
+- Teorema1603ExclusionDesdeProyeccionVerificado.lean: EXIT_CODE_2 = 0
+- Errores / advertencias:                             0
+- Procesos lean activos al finalizar:                 LEAN_ACTIVOS = 0
+- Uso de sorry / sorryAx / native_decide:             0 / 0 / 0
+
+--------------------------------------------------------------------------------
+2. AUDITORIA DE AXIOMAS (#print axioms)
+--------------------------------------------------------------------------------
+- MILO.SectorCompuesto8174.exclusion_desde_proyeccion:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1603Verificado.desigualdad_exponencial_universal_1603:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1603Verificado.norma_y_expansion_impar_1603:
+    [propext, Quot.sound]
+- MILO.Teorema1603Verificado.simetria_signos_y_dicotomia_J_1603:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1603Verificado.puente_umbral_cajas_73_1603:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1603Verificado.necesidad_hipotesis_y_testigos_1603:
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1603Verificado.teorema_1603_maestro:
+    [propext, Classical.choice, Quot.sound]
+
+Conclusión de axiomas: TODAS las declaraciones dependen exclusivamente de
+axiomas estandar de Lean 4 (sin sorryAx ni axiomas adicionales).
+
+--------------------------------------------------------------------------------
+3. VERIFICACION INDEPENDIENTE EN SYMPY (ARITMETICA EXACTA)
+--------------------------------------------------------------------------------
+- Guion:   F:\DEMOSTRACION\PRUEBAS\verificar_teorema_1603_sympy.py
+- Version: SymPy 1.14.0
+- Estado:  ALL_OK (expansion_impar, norma, simetrias, desigualdad exponencial
+           universal P0 >= 7 / t >= 3, puente p == 1 mod 24, testigos de
+           frontera t=1 / P0=5 / ramificado q=t=J=3).
+
+--------------------------------------------------------------------------------
+4. VERIFICACION DE DOCUMENTOS PDF (COMPUERTA AUTOMATICA)
+--------------------------------------------------------------------------------
+- Articulo_Cientifico_Teorema_1603.pdf:
+    A4, margenes 2.5 cm, 5 paginas (>= 4), undef=0, overfull=0, pagebreaks=0, floats=0
+- Demostracion_Completa_Teorema_1603.pdf:
+    A4, margenes 2.5 cm, 6 paginas (>= 5), undef=0, overfull=0, pagebreaks=0, floats=0
+- Estado compuerta: ALL_OK=True
+================================================================================

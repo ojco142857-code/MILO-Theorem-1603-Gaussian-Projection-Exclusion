@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\vspace{0.35em}\noindent\textbf{Tabla \thetablacnt:} #1\par\vspace{0.6em}%
+}
+
+\title{\textbf{Demostración Completa del Teorema \#1603 de MILO}\\[0.35em]
+\large Exclusión Incondicional de Proyecciones Gaussianas No Unitarias de Exponente Primo Impar (\texttt{exclusion\_desde\_proyeccion})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{26 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento presenta la demostración completa, autocontenida y sin omisiones del **Teorema \#1603** del Índice Maestro de MILO (\path{MILO.SectorCompuesto8174.exclusion_desde_proyeccion}), originado en la Sección 8.174 (\path{FORMAL_N3/ParidadSegundoEjeCompuesto_8_174.lean}, líneas 219--241) del programa de investigación MILO sobre el cuadrado mágico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales y primitividad).
+
+En el sector $N_3$ ($\omega(E) = 3$ factores primos $p \equiv 1 \pmod{4}$ en el centro $E$), el análisis del segundo eje compuesto en el anillo de enteros gaussianos $\mathbb{Z}[i]$ conduce a potencias impares $(u + iv)^{2j+1}$ cuya parte real debe absorber un cociente $J$ que divide a una potencia prima $q^e$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#1603 (\path{exclusion_desde_proyeccion}).}
+Sean $q, e, j, P_0, A, n, J \in \mathbb{N}$ y $u, v, b \in \mathbb{Z}$ tales que:
+\begin{enumerate}
+  \item $q$ es primo y $t := 2j + 1$ es primo, con $t \ge 3$;
+  \item $P_0 \ge 73$;
+  \item $n < A$ y $A^2 + n^2 = P_0^{2j+1}$;
+  \item $A \le q^e$ y $q^e = |u| \cdot J$, con $u \neq 0$ y $|u|^2 \le 2 P_0$;
+  \item $q \mid u$ y $q \nmid v$;
+  \item $\mathrm{impar}(u, v, j)_1 = u \cdot (b J)$, donde $\mathrm{impar}(x, y, j) \in \mathbb{Z} \times \mathbb{Z}$ representa las partes real e imaginaria de $(x + iy)^{2j+1}$.
+\end{enumerate}
+Entonces el sistema es contradictorio (\texttt{False}).
+
+\medskip
+\noindent\textbf{Motores estructurales incluidos en esta demostración.}
+Además de los tres lemas centrales del Teorema \#1603 (\path{expansion_impar}, \path{cociente_proyeccion} y \path{exclusion_impar_por_cociente}), se demuestran paso a paso los cinco motores estructurales certificados en \path{Teorema1603ExclusionDesdeProyeccionVerificado.lean}:
+\begin{itemize}
+  \item \textbf{Motor 1 (\path{desigualdad_exponencial_universal_1603}):} prueba afilada de $4 t^2 P_0 < P_0^t$ para todo $P_0 \ge 7$ y todo $t \ge 3$, junto con la inversión en $P_0 = 5, t = 3$.
+  \item \textbf{Motor 2 (\path{norma_y_expansion_impar_1603}):} conservación exacta de la norma $(\mathrm{impar}(u,v,j)_1)^2 + (\mathrm{impar}(u,v,j)_2)^2 = (u^2+v^2)^{2j+1}$ y formas cerradas explícitas para $j = 0, 1, 2$.
+  \item \textbf{Motor 3 (\path{simetria_signos_y_dicotomia_J_1603}):} simetrías de signo de \path{impar} bajo $u \mapsto -u$ y $v \mapsto -v$, y refinamiento $q \neq t \implies J = 1$.
+  \item \textbf{Motor 4 (\path{puente_umbral_cajas_73_1603}):} deducción aritmética de $p \ge 73$, $p^b \ge 73$ ($b \ge 1$) y $p^2 \ge 5\,329$ para todo primo $p \equiv 1 \pmod{24}$.
+  \item \textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_1603}):} testigos constructivos de la necesidad de $t \ge 3$ ($42\,961 = 169^2 + 120^2$), $P_0 \ge 7$ ($P_0 = 5, t = 3$) y la rama ramificada $q = t = J = 3$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Esta demostración cierra incondicionalmente toda proyección gaussiana no unitaria de exponente primo impar $t \ge 3$ bajo $P_0 \ge 73$ en la Sección 8.174 de $N_3$. No cierra por sí sola las configuraciones con $t = 1$, el resto de ramas de $N_3$ ni el problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Definición recursiva de \texttt{impar} y expansión de segundo orden}
+
+Para $x, y \in \mathbb{Z}$, definimos $\mathrm{impar}(x, y, j) \in \mathbb{Z} \times \mathbb{Z}$ por inducción sobre $j \in \mathbb{N}$:
+\begin{align*}
+\mathrm{impar}(x, y, 0) &:= (x, y), \\
+\mathrm{impar}(x, y, j+1) &:= \bigl(w_1(x^2 - y^2) - w_2(2xy),\; w_1(2xy) + w_2(x^2 - y^2)\bigr),
+\end{align*}
+donde $(w_1, w_2) = \mathrm{impar}(x, y, j)$.
+
+\medskip
+\noindent\textbf{Afirmación 1 (\path{expansion_impar}).} Para todo $j \in \mathbb{N}$ existen $r, s \in \mathbb{Z}$ tales que
+\begin{align*}
+\mathrm{impar}(x, y, j)_1 &= x\bigl((2j + 1)(-y^2)^j + x^2 r\bigr), \\
+\mathrm{impar}(x, y, j)_2 &= y(-y^2)^j + x^2 s.
+\end{align*}
+
+\noindent\textbf{Demostración por inducción sobre $j$.}
+\emph{Caso base $j = 0$:} $\mathrm{impar}(x, y, 0)_1 = x = x(1\cdot(-y^2)^0 + x^2\cdot 0)$ y $\mathrm{impar}(x, y, 0)_2 = y = y(-y^2)^0 + x^2\cdot 0$. Se cumple con $r = 0, s = 0$.
+
+\emph{Paso inductivo $j \mapsto j + 1$:} Supongamos que existen $r, s \in \mathbb{Z}$ tales que $w_1 = x(c_j + x^2 r)$ y $w_2 = y b_j + x^2 s$, donde $b_j := (-y^2)^j$ y $c_j := (2j + 1) b_j$. Entonces:
+\begin{align*}
+\mathrm{impar}(x, y, j+1)_1 &= w_1(x^2 - y^2) - w_2(2xy) \\
+&= x(c_j + x^2 r)(x^2 - y^2) - (y b_j + x^2 s)(2xy) \\
+&= x\bigl(c_j x^2 - c_j y^2 + x^2 r(x^2 - y^2) - 2 y^2 b_j - 2 y x^2 s\bigr) \\
+&= x\bigl((2j + 1)(-y^2)b_j + 2(-y^2)b_j + x^2\bigl(c_j + r(x^2 - y^2) - 2ys\bigr)\bigr) \\
+&= x\bigl((2(j+1) + 1)(-y^2)^{j+1} + x^2 r_{j+1}\bigr),
+\end{align*}
+con $r_{j+1} := c_j + r(x^2 - y^2) - 2ys \in \mathbb{Z}$. Análogamente, para la segunda componente:
+\begin{align*}
+\mathrm{impar}(x, y, j+1)_2 &= w_1(2xy) + w_2(x^2 - y^2) \\
+&= x(c_j + x^2 r)(2xy) + (y b_j + x^2 s)(x^2 - y^2) \\
+&= y(-y^2) b_j + x^2\bigl(2y(c_j + x^2 r) + y b_j + s(x^2 - y^2)\bigr) \\
+&= y(-y^2)^{j+1} + x^2 s_{j+1},
+\end{align*}
+con $s_{j+1} := 2y(c_j + x^2 r) + y b_j + s(x^2 - y^2) \in \mathbb{Z}$. Queda demostrada la Afirmación 1. $\square$
+
+\section{Paso 2: Conservación exacta de norma y formas cerradas (Motor 2)}
+
+\noindent\textbf{Afirmación 2 (\path{norma_y_expansion_impar_1603}).} Para cualesquiera $u, v \in \mathbb{Z}$ y todo $j \in \mathbb{N}$:
+\[
+\mathrm{impar}(u, v, j)_1^2 + \mathrm{impar}(u, v, j)_2^2 = (u^2 + v^2)^{2j+1}.
+\]
+
+\noindent\textbf{Demostración.} Para $j = 0$, el miembro izquierdo es $u^2 + v^2 = (u^2 + v^2)^1$. En el paso $j \mapsto j + 1$, con $(w_1, w_2) = \mathrm{impar}(u, v, j)$, se desarrolla directamente:
+\begin{align*}
+\bigl(w_1(u^2 - v^2) - w_2(2uv)\bigr)^2 + \bigl(w_1(2uv) + w_2(u^2 - v^2)\bigr)^2
+&= (w_1^2 + w_2^2)\bigl((u^2 - v^2)^2 + (2uv)^2\bigr) \\
+&= (w_1^2 + w_2^2)(u^2 + v^2)^2.
+\end{align*}
+Aplicando la hipótesis inductiva $w_1^2 + w_2^2 = (u^2 + v^2)^{2j+1}$, resulta $(u^2 + v^2)^{2j+1}(u^2+v^2)^2 = (u^2 + v^2)^{2(j+1)+1}$.
+
+Evaluando la definición recursiva en $j = 0, 1, 2$ ($t = 1, 3, 5$) se obtienen las formas explícitas:
+\begin{align*}
+\mathrm{impar}(u, v, 0)_1 &= u, \\
+\mathrm{impar}(u, v, 1)_1 &= u(u^2 - v^2) - v(2uv) = u(u^2 - 3v^2), \\
+\mathrm{impar}(u, v, 2)_1 &= u(u^2 - 3v^2)(u^2 - v^2) - v(3u^2 - v^2)(2uv) = u(u^4 - 10 u^2 v^2 + 5 v^4).
+\end{align*}
+Estas formas muestran explícitamente el coeficiente lineal $(2j+1)(-v^2)^j$ igual a $1$, $-3v^2$ y $+5v^4$ respectivamente, mientras el resto es múltiplo de $u^2$. $\square$
+
+\section{Paso 3: Congruencia módulo $q^2$, rigidez del cociente y simetrías (Motor 3)}
+
+Supongamos satisfechas las hipótesis del Teorema \#1603. Por el Paso 1 existe $r \in \mathbb{Z}$ tal que
+\[
+u(bJ) = \mathrm{impar}(u, v, j)_1 = u\bigl(t(-v^2)^j + u^2 r\bigr), \qquad t = 2j + 1.
+\]
+Puesto que $u \neq 0$ y $\mathbb{Z}$ es un dominio de integridad, cancelamos $u$ por la izquierda:
+\[
+bJ = t(-v^2)^j + u^2 r \implies bJ - t(-v^2)^j = u^2 r.
+\]
+Como $q \mid u$, existe $u_0 \in \mathbb{Z}$ con $u = q u_0$, luego $u^2 r = q^2 (u_0^2 r)$ y en consecuencia:
+\[
+q^2 \mid bJ - t(-v^2)^j.
+\]
+Por otra parte, afirmamos que $q \nmid (-v^2)^j$. En efecto, si $q \mid (-v^2)^j$, como $q$ es primo en $\mathbb{Z}$ (equivalente a ser primo en $\mathbb{N}$), el lema de Euclides iterado da $q \mid -v^2$, luego $q \mid v^2$ y finalmente $q \mid v$, contradiciendo la hipótesis $q \nmid v$.
+
+\medskip
+\noindent\textbf{Afirmación 3 (\path{cociente_proyeccion}).} Sean $q, t$ primos, $J, e \in \mathbb{N}$ y $w, b \in \mathbb{Z}$. Si $J \mid q^e$, $q \nmid w$ y $q^2 \mid bJ - tw$, entonces $J = 1$ o $J = t$.
+
+\noindent\textbf{Demostración.} Como $q$ es primo y $J \mid q^e$, existe $k \in \mathbb{N}$ ($k \le e$) tal que $J = q^k$. Distinguimos tres casos exhaustivos:
+\begin{enumerate}
+  \item \emph{Caso $k = 0$:} inmediatamente $J = q^0 = 1$.
+  \item \emph{Caso $k = 1$:} tenemos $J = q$, luego $q \mid bq$ y $q \mid q^2 \mid bq - tw$, de donde $q \mid bq - (bq - tw) = tw$. Como $q$ es primo y $q \nmid w$, necesariamente $q \mid t$. Siendo $t$ primo, $q = t$, y por tanto $J = q = t$.
+  \item \emph{Caso $k \ge 2$:} por el mismo argumento anterior (pues $q \mid b q^k$), resulta $q = t$. Pero entonces $q^2 \mid b q^k$ y $q^2 \mid b q^k - qw$, de modo que $q^2 \mid qw$. Cancelando $q \neq 0$ en $\mathbb{Z}$ se obtiene $q \mid w$, en contradicción con $q \nmid w$.
+\end{enumerate}
+Por lo tanto, únicamente son posibles $J = 1$ o $J = t$. En particular, como $t \ge 3$, en ambos casos se cumple $J \le t$. $\square$
+
+\medskip
+\noindent\textbf{Refinamiento no ramificado y simetrías (\path{simetria_signos_y_dicotomia_J_1603}).}
+Si adicionalmente $q \neq t$, entonces $J = t$ es imposible: de $J = q^k = t$ con $t$ primo resultaría $k \ge 1$ y $q \mid t$, luego $q = t$, contradicción. Así, $q \neq t \implies J = 1$.
+
+Asimismo, por inducción elemental sobre $j \in \mathbb{N}$, al sustituir $u \mapsto -u$ el factor $(u^2 - v^2)$ es invariante y $2uv$ cambia de signo, de donde $\mathrm{impar}(-u, v, j)_1 = -\mathrm{impar}(u, v, j)_1$ y $\mathrm{impar}(-u, v, j)_2 = \mathrm{impar}(u, v, j)_2$. Simétricamente, bajo $v \mapsto -v$ se obtiene $\mathrm{impar}(u, -v, j)_1 = \mathrm{impar}(u, v, j)_1$ y $\mathrm{impar}(u, -v, j)_2 = -\mathrm{impar}(u, v, j)_2$. Esto certifica que los cambios de signo de los parámetros gaussianos preservan intacta la estructura de divisibilidad de la proyección.
+
+\section{Paso 4: Desigualdad exponencial universal y cierre del Teorema \#1603 (Motor 1)}
+
+\noindent\textbf{Afirmación 4 (\path{desigualdad_exponencial_universal_1603}).} Para todos $P_0, t \in \mathbb{N}$ con $P_0 \ge 7$ y $t \ge 3$ se verifica
+\[
+4 t^2 P_0 < P_0^t.
+\]
+
+\noindent\textbf{Demostración por inducción sobre $t \ge 3$.}
+\emph{Caso base $t = 3$:} Como $P_0 \ge 7$, tenemos $P_0^2 \ge 49 > 36 = 4 \cdot 3^2$. Multiplicando por $P_0 > 0$:
+\[
+4 \cdot 3^2 \cdot P_0 = 36 P_0 < 49 P_0 \le P_0^2 \cdot P_0 = P_0^3.
+\]
+\emph{Paso inductivo $k \mapsto k + 1$ (con $k \ge 3$):} Supongamos $4 k^2 P_0 < P_0^k$. Observemos que para todo $k \ge 3$:
+\[
+(k + 1)^2 = k^2 + 2k + 1 \le k^2 + k^2 + k^2 = 3 k^2 < 7 k^2 \le P_0 k^2,
+\]
+de donde $4(k + 1)^2 \le 4 k^2 P_0$. Multiplicando por $P_0 > 0$ y aplicando la hipótesis inductiva:
+\[
+4(k + 1)^2 P_0 \le (4 k^2 P_0) P_0 < P_0^k \cdot P_0 = P_0^{k+1}.
+\]
+Queda probada la Afirmación 4 para todo $P_0 \ge 7$ y todo $t \ge 3$. $\square$
+
+\medskip
+\noindent\textbf{Cierre del Teorema \#1603 (\path{exclusion_impar_por_cociente} y \path{exclusion_desde_proyeccion}).}
+Reuniendo las desigualdades del enunciado junto con $J \le t$ (Paso 3) y $P_0 \ge 73 \ge 7$:
+\begin{enumerate}
+  \item De $n < A$ y $A^2 + n^2 = P_0^t$ se obtiene $P_0^t = A^2 + n^2 < A^2 + A^2 = 2 A^2$.
+  \item De $A \le q^e = |u| \cdot J$, $|u|^2 \le 2 P_0$ y $J \le t$ se obtiene
+  \[
+  (q^e)^2 = |u|^2 J^2 \le (2 P_0) t^2 = 2 t^2 P_0,
+  \]
+  y por tanto $2 A^2 \le 2 (q^e)^2 \le 4 t^2 P_0$.
+  \item Encadenando ambos pasos resulta $P_0^t < 2 A^2 \le 4 t^2 P_0$, lo cual contradice la Afirmación 4 ($4 t^2 P_0 < P_0^t$).
+\end{enumerate}
+Esta contradicción concluye incondicionalmente la demostración del Teorema \#1603. $\square$
+
+\section{Paso 5: Puente con $p \equiv 1 \pmod{24}$ y necesidad de hipótesis (Motores 4 y 5)}
+
+\noindent\textbf{Motor 4 (\path{puente_umbral_cajas_73_1603}).} Sea $p$ un número primo con $p \equiv 1 \pmod{24}$. Si fuera $p < 73$, los únicos valores posibles con resto $1$ módulo $24$ serían $p \in \{1, 25, 49\}$. Ninguno es primo ($1$ no es primo, $25 = 5^2$, $49 = 7^2$). Por tanto $p \ge 73$. Para todo $b \ge 1$ se sigue $p^b \ge p^1 = p \ge 73$, y además $p^2 \ge 73^2 = 5\,329$. Esto conecta directamente la congruencia modular del segundo eje en $N_3$ con la hipótesis $P_0 \ge 73$ del Teorema \#1603.
+
+\medskip
+\noindent\textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_1603}).} Los siguientes testigos exactos confirman que ninguna hipótesis estructural es superflua:
+\begin{itemize}
+  \item \emph{Necesidad de $t \ge 3$:} para $t = 1$ se tiene $4 \cdot 1^2 \cdot P_0 = 4 P_0 > P_0^1$ para todo $P_0 > 0$. Más aún, el entero $42\,961 = 169^2 + (289 - 169)^2 = 169^2 + 120^2$ es primo (comprobado en aritmética exacta y \texttt{norm\_num} en Lean 4) y satisface $42\,961 < 169 \cdot 289 = 48\,841$, mostrando que el régimen unitario $a = 1$ admite soluciones reales y requiere un tratamiento distinto.
+  \item \emph{Optimalidad de $P_0 \ge 7$:} para $P_0 = 5$ y $t = 3$, $4 \cdot 3^2 \cdot 5 = 180 > 125 = 5^3$. Para $P_0 = 6$ y $t = 3$, $4 \cdot 3^2 \cdot 6 = 216 = 6^3$ (igualdad exacta). Así $P_0 = 7$ ($252 < 343$) es el menor entero natural donde la desigualdad estricta vale para todo $t \ge 3$.
+  \item \emph{Necesidad de la rama $J = t$ en \path{cociente_proyeccion}:} tomando $(q, t, J, e, w, b) = (3, 3, 3, 1, 1, 1)$, se verifican $3$ primo, $3 \mid 3^1$, $3 \nmid 1$, $3^2 \mid 1\cdot 3 - 3\cdot 1 = 0$, y sin embargo $J = 3 = t \neq 1$. Por ello el control módulo $q^2$ es imprescindible: módulo $q$ no bastaría para acotar $J$ cuando $q = t$.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|p{6.1cm}|}
+\hline
+$P_0$ & $t$ & $4 t^2 P_0$ & $P_0^t$ & \textbf{Conclusión aritmética exacta} \\
+\hline
+$5$ & $3$ & $180$ & $125$ & $4 t^2 P_0 > P_0^t$ (inversión por debajo del umbral) \\
+$6$ & $3$ & $216$ & $216$ & $4 t^2 P_0 = P_0^t$ (frontera exacta de igualdad) \\
+$7$ & $3$ & $252$ & $343$ & $4 t^2 P_0 < P_0^t$ (umbral óptimo universal) \\
+$73$ & $3$ & $2\,628$ & $389\,017$ & Caso base del Teorema \#1603 ($p \equiv 1 \pmod{24}$) \\
+$73$ & $5$ & $7\,300$ & $2\,073\,071\,593$ & Exponente primo impar siguiente ($j = 2$) \\
+$73$ & $7$ & $14\,308$ & $11\,047\,398\,519\,097$ & Crecimiento exponencial dominante ($j = 3$) \\
+\hline
+\end{tabular}
+\tablacaption{Tabla exacta de transición y crecimiento de $4 t^2 P_0$ frente a $P_0^t$, verificada en SymPy 1.14.0.}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+Todos los pasos anteriores están formalizados sin huecos en dos archivos de Lean 4.36.0 + Mathlib, compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+  \item \path{Teorema1603ExclusionDesdeProyeccion.lean}: define \path{impar} y demuestra \path{exclusion_impar_por_cociente}, \path{expansion_impar}, \path{cociente_proyeccion} y el Teorema \#1603 (\path{exclusion_desde_proyeccion}).
+  \item \path{Teorema1603ExclusionDesdeProyeccionVerificado.lean}: importa el extracto puro y demuestra los cinco motores estructurales junto con \path{teorema_1603_maestro}, auditando cada declaración mediante \path{#print axioms}.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|p{5.1cm}|p{5.2cm}|p{4.3cm}|}
+\hline
+\textbf{Declaración Lean 4} & \textbf{Paso correspondiente} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\path{exclusion_desde_proyeccion} & Pasos 1, 3 y 4 (Teorema \#1603) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{desigualdad_exponencial_universal_1603} & Paso 4 (Motor 1: umbral $P_0 \ge 7$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{norma_y_expansion_impar_1603} & Paso 2 (Motor 2: norma y formas $j\le 2$) & \texttt{propext}, \texttt{Quot.sound} \\
+\path{simetria_signos_y_dicotomia_J_1603} & Paso 3 (Motor 3: signos y $q\neq t\Rightarrow J=1$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{puente_umbral_cajas_73_1603} & Paso 5 (Motor 4: $p \equiv 1 \pmod{24}$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_1603} & Paso 5 (Motor 5: testigos de frontera) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{teorema_1603_maestro} & Síntesis global del paquete \#1603 & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia completa entre los pasos de la demostración y las declaraciones certificadas en Lean 4.36.0.}
+\end{center}
+
+\noindent\textbf{Cierre explícito de alcance.} La verificación formal confirma \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, ausencia de \path{native_decide} y uso exclusivo de axiomas estándar. El Teorema \#1603 cierra de forma definitiva toda proyección gaussiana no unitaria de exponente primo impar $t \ge 3$ bajo $P_0 \ge 73$ en la Sección 8.174 de $N_3$, dejando claramente delimitadas y abiertas las ramas externas a sus hipótesis (el régimen $t = 1$, el cierre global pendiente de $N_3$ y los centros con $\omega(E) \ge 4$).
+
+\end{document}

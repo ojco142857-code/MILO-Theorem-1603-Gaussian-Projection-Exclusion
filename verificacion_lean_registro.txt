@@ -1,0 +1,21 @@
+=== COMPILACION LEAN 4.36.0 + MATHLIB (EN SERIE, -j 1, LEAN_NUM_THREADS=1) ===
+FECHA: 2026-12-26 21:33:16
+--- Teorema1603ExclusionDesdeProyeccion.lean ---
+'MILO.SectorCompuesto8174.exclusion_desde_proyeccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+--- Teorema1603ExclusionDesdeProyeccionVerificado.lean ---
+'MILO.SectorCompuesto8174.exclusion_desde_proyeccion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1603Verificado.desigualdad_exponencial_universal_1603' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1603Verificado.norma_y_expansion_impar_1603' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema1603Verificado.simetria_signos_y_dicotomia_J_1603' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1603Verificado.puente_umbral_cajas_73_1603' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1603Verificado.necesidad_hipotesis_y_testigos_1603' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1603Verificado.teorema_1603_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
