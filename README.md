@@ -21,7 +21,7 @@ El **Teorema `#1603`** (`exclusion_desde_proyeccion`) cierra incondicionalmente 
 > 1. $q$ y $t = 2j + 1$ son primos, con $t \ge 3$ y $P_0 \ge 73$;
 > 2. $n < A$ y $A^2 + n^2 = P_0^{2j+1}$;
 > 3. $A \le q^e = |u| \cdot J$, con $u \neq 0$ y $|u|^2 \le 2 P_0$;
-> 4. $q \mid u$, $q \nmid v$ y $\operatorname{Re}((u + iv)^{2j+1}) = u \cdot (b J)$.
+> 4. $q \mid u$, $q \nmid v$ y $\mathrm{Re}((u + iv)^{2j+1}) = u \cdot (b J)$.
 >
 > Entonces el sistema es **inconsistente** (`False`).
 
@@ -30,7 +30,7 @@ El **Teorema `#1603`** (`exclusion_desde_proyeccion`) cierra incondicionalmente 
 La demostración combina tres eslabones exactos formalizados en `Teorema1603ExclusionDesdeProyeccion.lean` y cinco motores estructurales complementarios certificados en `Teorema1603ExclusionDesdeProyeccionVerificado.lean`:
 
 1. **Expansión algebraica de segundo orden (`expansion_impar`):** para todo $j \in \mathbb{N}$, existen $r, s \in \mathbb{Z}$ tales que
-   $$\operatorname{Re}((u + iv)^{2j+1}) = u \bigl((2j+1)(-v^2)^j + u^2 r\bigr), \qquad \operatorname{Im}((u + iv)^{2j+1}) = v(-v^2)^j + u^2 s.$$
+   $$\mathrm{Re}((u + iv)^{2j+1}) = u \bigl((2j+1)(-v^2)^j + u^2 r\bigr), \qquad \mathrm{Im}((u + iv)^{2j+1}) = v(-v^2)^j + u^2 s.$$
    Al cancelar $u \neq 0$ y usar $q \mid u$, resulta la congruencia exacta de segundo orden $q^2 \mid b J - t(-v^2)^j$.
 2. **Rigidez del cociente (`cociente_proyeccion`):** como $J \mid q^e$, $q, t$ son primos y $q \nmid (-v^2)^j$, la congruencia módulo $q^2$ fuerza la dicotomía exacta $J = 1$ o $J = t$ (incluso en el caso ramificado $q = t$), implicando $J \le t$.
 3. **Exclusión exponencial (`exclusion_impar_por_cociente`):** encadenando $P_0^t = A^2 + n^2 < 2A^2 \le 2 q^{2e} = 2 |u|^2 J^2 \le 4 P_0 t^2$, se contradice la desigualdad universal $4 t^2 P_0 < P_0^t$ válida para todo $P_0 \ge 7$ y $t \ge 3$.
@@ -74,13 +74,13 @@ Within the MILO research program on the $3\times 3$ magic square of nine distinc
 > 1. $q$ and $t = 2j + 1$ are prime, with $t \ge 3$ and $P_0 \ge 73$;
 > 2. $n < A$ and $A^2 + n^2 = P_0^{2j+1}$;
 > 3. $A \le q^e = |u| \cdot J$, with $u \neq 0$ and $|u|^2 \le 2 P_0$;
-> 4. $q \mid u$, $q \nmid v$, and $\operatorname{Re}((u + iv)^{2j+1}) = u \cdot (b J)$.
+> 4. $q \mid u$, $q \nmid v$, and $\mathrm{Re}((u + iv)^{2j+1}) = u \cdot (b J)$.
 >
 > Then no such configuration exists (`False`).
 
 ### 2. Proof Mechanism and Structural Engines
 
-1. **Second-order Gaussian expansion (`expansion_impar`):** proves $\operatorname{Re}((u+iv)^{2j+1}) = u((2j+1)(-v^2)^j + u^2 r)$, yielding $q^2 \mid b J - t(-v^2)^j$ upon cancelling $u \neq 0$.
+1. **Second-order Gaussian expansion (`expansion_impar`):** proves $\mathrm{Re}((u+iv)^{2j+1}) = u((2j+1)(-v^2)^j + u^2 r)$, yielding $q^2 \mid b J - t(-v^2)^j$ upon cancelling $u \neq 0$.
 2. **Quotient rigidity (`cociente_proyeccion`):** since $J \mid q^e$, $q, t$ are prime, and $q \nmid (-v^2)^j$, the congruence modulo $q^2$ forces $J = 1$ or $J = t$ (even in the ramified case $q = t$), hence $J \le t$.
 3. **Exponential contradiction (`exclusion_impar_por_cociente`):** combines $P_0^t = A^2 + n^2 < 2A^2 \le 2|u|^2 J^2 \le 4 P_0 t^2$ with the universal bound $4 t^2 P_0 < P_0^t$ (sharp for all $P_0 \ge 7, t \ge 3$).
 4. **Five Verified Structural Engines (`Teorema1603ExclusionDesdeProyeccionVerificado.lean`):** sharp exponential threshold ($P_0 \ge 7$), exact norm preservation for all $j \in \mathbb{N}$, sign symmetries and unramified dichotomy ($q \neq t \implies J = 1$), arithmetic bridge for primes $p \equiv 1 \pmod{24}$ ($p \ge 73$, $p^2 \ge 5\,329$), and constructive necessity witnesses ($t = 1$ prime $42\,961 = 169^2 + 120^2$, $P_0 = 5$, and ramified $q = t = J = 3$).
